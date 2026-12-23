@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>走马 会跑的灯</title>
+<meta name="description" content="一盏可以玩的走马灯：八面灯片是同一匹奔跑的马，用八种代码工具做成。按字换灯片，拧旋钮改画面，按住跑，马就跑起来。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<h1 class="sr">走马：一盏用八种代码工具做的灯</h1>
+<main id="room">
+  <canvas id="view" aria-label="走马灯。左右拖动可以转，点灯片上的马会有反应。" role="img"></canvas>
+  <div id="cover">
+    <span class="zi zou" aria-hidden="true">走</span><span class="zi ma" aria-hidden="true">马</span>
+    <p id="cover-text" role="status">正在点灯</p>
+    <div id="cover-bar" role="progressbar" aria-label="点灯进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <button id="cover-again" type="button" hidden>重新点灯</button>
+  </div>
+
+  <section id="deck" aria-label="机身">
+    <div class="body" aria-hidden="true"><canvas id="mat-a" width="768" height="256"></canvas><canvas id="mat-b" width="768" height="256"></canvas></div>
+    <div class="knob" id="knob-0"><div class="dial"><div class="top"><div class="grip"></div><div class="face"></div><div class="mark"></div></div></div><span class="name">视角</span><output>-24°</output></div>
+    <div class="mid">
+      <div class="plate">
+        <a id="tool" href="https://threejs.org" target="_blank" rel="noopener">Three.js</a>
+        <p id="line">让画面有前后左右，能绕着看。</p>
+        <p id="hint">点一下马，光点会炸开</p>
+      </div>
+      <div class="keys" id="keys" role="group" aria-label="八种工具">
+        <button class="cap" type="button" id="key-three" data-i="0" aria-pressed="true" aria-label="立，Three.js" disabled><b>立</b><span>Three.js</span></button>
+        <button class="cap" type="button" id="key-anime" data-i="1" aria-pressed="false" aria-label="编，Anime.js" disabled><b>编</b><span>Anime.js</span></button>
+        <button class="cap" type="button" id="key-tween" data-i="2" aria-pressed="false" aria-label="缓，Tween.js" disabled><b>缓</b><span>Tween.js</span></button>
+        <button class="cap" type="button" id="key-ammo" data-i="3" aria-pressed="false" aria-label="撞，Ammo.js" disabled><b>撞</b><span>Ammo.js</span></button>
+        <button class="cap" type="button" id="key-texture" data-i="4" aria-pressed="false" aria-label="纹，TSL Textures" disabled><b>纹</b><span>TSL Textures</span></button>
+        <button class="cap" type="button" id="key-sound" data-i="5" aria-pressed="false" aria-label="声，SuperCollider" disabled><b>声</b><span>SuperCollider</span></button>
+        <button class="cap" type="button" id="key-frames" data-i="6" aria-pressed="false" aria-label="帧，Remotion" disabled><b>帧</b><span>Remotion</span></button>
+        <button class="cap" type="button" id="key-cut" data-i="7" aria-pressed="false" aria-label="剪，FFmpeg" disabled><b>剪</b><span>FFmpeg</span></button>
+      </div>
+      <div class="bar">
+        <button class="cap flat" id="b-sound" disabled type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="cut" d="M15.5 9.5l5 5m0-5l-5 5"/></svg><span>声音</span></button>
+        <button class="cap run" id="b-run" disabled type="button" aria-describedby="run-tip"><b>跑</b><span id="run-tip">按住，马就跑起来</span></button>
+        <button class="cap flat" id="b-flat" disabled type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h19v11h-19zM8.8 6.5v11M15.2 6.5v11"/></svg><span>摊开</span></button>
+        <button class="cap flat" id="b-film" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M7.5 5.2v13.6L19 12z"/></svg><span>短片</span></button>
+      </div>
+    </div>
+    <div class="knob" id="knob-1"><div class="dial"><div class="top"><div class="grip"></div><div class="face"></div><div class="mark"></div></div></div><span class="name">散开</span><output>0%</output></div>
+  </section>
+  <p id="say" class="sr" aria-live="polite"></p>
+</main>
+
+<dialog id="film" aria-labelledby="film-name">
+  <video id="film-video" controls playsinline preload="none" poster="video/poster.jpg" src="video/zouma.mp4"></video>
+  <div class="under">
+    <h2 id="film-name">《一匹马，八种工具》</h2>
+    <button class="cap flat" id="film-save" type="button" hidden>存下短片</button>
+    <button class="cap flat" id="film-close" type="button">回到灯前</button>
+    <p>Remotion 排画面，SuperCollider 写声音，FFmpeg 剪辑导出。工具清单来自抖音 @夏夏的AI灵感。</p>
+  </div>
+</dialog>
+<script src="js/boot.js"></script>
+</body>
+</html>
